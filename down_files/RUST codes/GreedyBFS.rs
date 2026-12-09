@@ -1,5 +1,3 @@
-// Greedy Best-First Search on the 12-Node City Map Graph in Rust
-
 const NAMES: [&str; 12] = ["N1","N2","N3","N4","N5","N6","N7","N8","N9","N10","N11","N12"];
 const COORDS: [(f64, f64); 12] = [
     (90.0, 90.0),   (255.0, 70.0),  (450.0, 80.0),  (655.0, 95.0),

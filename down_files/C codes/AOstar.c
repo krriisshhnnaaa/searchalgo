@@ -1,7 +1,3 @@
-/*
- * AO* Search on an AND-OR Graph in C
- * Demonstrates explicit AND/OR hyperedges with bottom-up cost revision.
- */
 #include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>

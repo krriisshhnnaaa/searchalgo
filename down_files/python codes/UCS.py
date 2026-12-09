@@ -1,5 +1,3 @@
-"""Uniform Cost Search (UCS) on the 12-Node City Map Graph in Python."""
-
 import heapq
 from typing import Dict, List, Tuple
 

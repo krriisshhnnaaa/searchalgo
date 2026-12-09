@@ -16,7 +16,6 @@
   font-size: 14px;
 }
 
-/* 4 Language Sections Grid */
 .sections-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -90,7 +89,6 @@
   color: var(--text-muted);
 }
 
-/* Prompt & Selection Panel */
 .prompt-panel {
   padding: 20px;
   display: flex;
@@ -171,7 +169,6 @@
   border-style: dashed;
 }
 
-/* Hold-to-Download Rectangle Action Bar */
 .hold-action-area {
   display: flex;
   flex-wrap: wrap;
@@ -207,7 +204,6 @@
   gap: 8px;
 }
 
-/* Rectangular Hold-to-Download Button: yellow fills the black rectangle */
 .hold-download-btn {
   --hold-p: 0;
   position: relative;

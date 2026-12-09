@@ -40,7 +40,6 @@
       <p>Select a language section, choose a file or DOWNLOAD ALL, and hold the button until it reaches 100%.</p>
     </section>
 
-    <!-- 4 Language Sections -->
     <section class="sections-grid" id="sectionsGrid" aria-label="Language Sections">
       <button type="button" class="lang-card selected" data-section="c">
         <div class="lang-card-top">
@@ -79,7 +78,6 @@
       </button>
     </section>
 
-    <!-- User Prompt & Algorithm Picker -->
     <section class="card prompt-panel" aria-live="polite">
       <div class="prompt-header">
         <div>
@@ -169,13 +167,12 @@
       const holdFeedback = document.getElementById("holdFeedback");
 
       let currentSectionKey = "c";
-      let selectedChoice = "AOstar"; // base name or "ALL"
+      let selectedChoice = "AOstar";
       let holding = false;
       let completed = false;
       let holdStartTime = 0;
       let rafId = null;
 
-      // Pure-JS CRC32 + Uncompressed ZIP builder for DOWNLOAD ALL
       const crcTable = (() => {
         const table = new Uint32Array(256);
         for (let n = 0; n < 256; n++) {

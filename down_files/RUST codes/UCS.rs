@@ -1,5 +1,3 @@
-// Uniform Cost Search (UCS) on the 12-Node City Map Graph in Rust
-
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 

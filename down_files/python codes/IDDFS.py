@@ -1,5 +1,3 @@
-"""Iterative Deepening DFS (IDDFS) on the 12-Node City Map Graph in Python."""
-
 from typing import Dict, List, Set, Tuple
 
 EDGES = [

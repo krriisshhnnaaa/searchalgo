@@ -1,5 +1,3 @@
-"""AO* Search on an AND-OR Graph in Python."""
-
 from typing import Dict, List, Optional, Tuple
 
 

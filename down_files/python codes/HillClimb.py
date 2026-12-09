@@ -1,5 +1,3 @@
-"""Steepest-Ascent Hill Climbing on the 12-Node City Map Graph in Python."""
-
 import math
 from typing import Dict, List, Optional, Tuple
 

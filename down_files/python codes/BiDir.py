@@ -1,5 +1,3 @@
-"""Bidirectional Search on the 12-Node City Map Graph in Python."""
-
 from collections import deque
 from typing import Dict, List, Optional, Tuple
 

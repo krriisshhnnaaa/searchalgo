@@ -1,5 +1,3 @@
-"""Depth-First Search (DFS) on the 12-Node City Map Graph in Python."""
-
 from typing import Dict, List, Set, Tuple
 
 EDGES = [

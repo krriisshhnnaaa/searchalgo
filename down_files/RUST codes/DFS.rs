@@ -1,5 +1,3 @@
-// Depth-First Search (DFS) on the 12-Node City Map Graph in Rust
-
 const NAMES: [&str; 12] = ["N1","N2","N3","N4","N5","N6","N7","N8","N9","N10","N11","N12"];
 const EDGES: [(usize, usize, i32); 20] = [
     (0,1,4),(1,2,6),(2,3,5),(0,4,3),(1,5,5),(2,6,4),(3,7,6),

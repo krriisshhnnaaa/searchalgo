@@ -1,5 +1,3 @@
-// AO* Search on an AND-OR Graph in Rust
-
 struct HyperEdge {
     targets: Vec<usize>,
     edge_cost: i32,

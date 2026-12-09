@@ -45,7 +45,7 @@
   let frameIdx = 0;
   let timer = null;
   let isRunning = false;
-  let nextClickTarget = "start"; // Click 1 -> Start, Click 2 -> Goal
+  let nextClickTarget = "start";
 
   function updateClickHint() {
     if (nextClickTarget === "start") {
@@ -142,7 +142,6 @@
   function draw(state = null) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Drafting grid background on black canvas
     ctx.strokeStyle = "#161616";
     ctx.lineWidth = 1;
     for (let x = 40; x < canvas.width; x += 60) {
@@ -167,7 +166,6 @@
       );
     }
 
-    // Draw roads (edges)
     graph.edges.forEach(([u, v, w]) => {
       const a = graph.nodes[u];
       const b = graph.nodes[v];
@@ -189,7 +187,6 @@
       }
       ctx.stroke();
 
-      // Road weight badge
       const mx = (a.x + b.x) / 2;
       const my = (a.y + b.y) / 2;
       ctx.fillStyle = "#050505";
@@ -205,7 +202,6 @@
       ctx.fillText(String(w), mx, my);
     });
 
-    // Draw intersections (nodes)
     const start = startSelect.value;
     const goal = endSelect.value;
 
@@ -252,7 +248,6 @@
 
       const onActiveYellow = !state?.finalPath && state?.activePath?.includes(id);
 
-      // Yellow ring before goal is reached; red ring on goal path nodes when found
       if (state?.current === id || onActiveYellow || state?.finalPath?.includes(id)) {
         ctx.beginPath();
         ctx.arc(pos.x, pos.y, 23, 0, Math.PI * 2);
@@ -275,12 +270,10 @@
       ctx.textBaseline = "middle";
       ctx.fillText(id, pos.x, pos.y);
 
-      // Street name label below node
       ctx.fillStyle = "#8a8a8a";
       ctx.font = '400 11px "IBM Plex Sans", sans-serif';
       ctx.fillText(pos.name, pos.x, pos.y + 29);
 
-      // Cost / Heuristic label above node
       const costLabel = state?.costLabel || "g";
       const costVal = state?.costs?.[id];
       const hVal = state?.heuristics?.[id];
@@ -390,7 +383,6 @@
     return null;
   }
 
-  // Two-click node selection: Click 1 -> Start (A), Click 2 -> Goal (B)
   canvas.addEventListener("click", (evt) => {
     const id = getNodeAtEvent(evt);
     if (!id) return;

@@ -39,7 +39,6 @@
     const b = nodes[goalId];
     if (!a || !b) return 0;
     const dist = Math.hypot(a.x - b.x, a.y - b.y);
-    // Scaled so h(n) remains admissible and consistent against all edge weights
     return Math.round((dist / 110) * 10) / 10;
   }
 

@@ -47,7 +47,6 @@ a {
   outline-offset: 2px;
 }
 
-/* Top Navigation */
 .navbar {
   position: sticky;
   top: 0;
@@ -136,14 +135,12 @@ a {
   border-color: var(--border);
 }
 
-/* Page Shell */
 .page-container {
   max-width: 1440px;
   margin: 0 auto;
   padding: 24px 24px 48px;
 }
 
-/* Shared Controls */
 select,
 button {
   font-family: inherit;

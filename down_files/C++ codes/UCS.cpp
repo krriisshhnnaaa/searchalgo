@@ -1,6 +1,3 @@
-/*
- * Uniform Cost Search (UCS) on the 12-Node City Map Graph in C++17
- */
 #include <algorithm>
 #include <iostream>
 #include <limits>

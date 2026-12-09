@@ -1,6 +1,3 @@
-/*
- * Greedy Best-First Search on the 12-Node City Map Graph in C
- */
 #include <math.h>
 #include <stdbool.h>
 #include <stdio.h>

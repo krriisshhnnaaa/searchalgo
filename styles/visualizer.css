@@ -53,7 +53,6 @@
   min-width: 48px;
 }
 
-/* Workspace Layout */
 .workspace-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
@@ -153,7 +152,6 @@
   border-radius: 50%;
 }
 
-/* Telemetry Sidebar */
 .info-panel {
   padding: 16px;
   display: flex;

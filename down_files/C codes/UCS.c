@@ -1,6 +1,3 @@
-/*
- * Uniform Cost Search (UCS) on the 12-Node City Map Graph in C
- */
 #include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>

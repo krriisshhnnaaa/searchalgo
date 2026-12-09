@@ -1,6 +1,3 @@
-/*
- * AO* Search on an AND-OR Graph in C++17
- */
 #include <algorithm>
 #include <iostream>
 #include <limits>

@@ -1,6 +1,3 @@
-/*
- * Breadth-First Search (BFS) on the 12-Node City Map Graph in C
- */
 #include <stdbool.h>
 #include <stdio.h>
 

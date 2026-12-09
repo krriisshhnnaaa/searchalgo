@@ -1,6 +1,3 @@
-/*
- * Bidirectional Search on the 12-Node City Map Graph in C
- */
 #include <stdbool.h>
 #include <stdio.h>
 

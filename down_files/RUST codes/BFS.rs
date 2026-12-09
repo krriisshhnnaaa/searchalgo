@@ -1,5 +1,3 @@
-// Breadth-First Search (BFS) on the 12-Node City Map Graph in Rust
-
 use std::collections::VecDeque;
 
 const NAMES: [&str; 12] = ["N1","N2","N3","N4","N5","N6","N7","N8","N9","N10","N11","N12"];
