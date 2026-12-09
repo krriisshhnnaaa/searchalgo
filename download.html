@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KP#39 — Download Search Algorithm Codes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/download.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="3.5" cy="12.5" r="2" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="12.5" cy="3.5" r="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5.2 11.2L8.5 7.5L10.8 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="8.5" cy="7.5" r="1.25" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-code">KP#39</span>
+          <span class="brand-title">Understanding Search Algorithms</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Visualizer</a>
+        <a href="download.html" class="nav-link active">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="download-hero">
+      <h1>Download algorithm implementations</h1>
+      <p>Select a language section, choose a file or DOWNLOAD ALL, and hold the button until it reaches 100%.</p>
+    </section>
+
+    <!-- 4 Language Sections -->
+    <section class="sections-grid" id="sectionsGrid" aria-label="Language Sections">
+      <button type="button" class="lang-card selected" data-section="c">
+        <div class="lang-card-top">
+          <span class="lang-section-tag">Section 1</span>
+          <span class="lang-ext-badge">.c</span>
+        </div>
+        <div class="lang-card-title">C codes</div>
+        <div class="lang-card-meta tabular">9 standalone C99 programs</div>
+      </button>
+
+      <button type="button" class="lang-card" data-section="cpp">
+        <div class="lang-card-top">
+          <span class="lang-section-tag">Section 2</span>
+          <span class="lang-ext-badge">.cpp</span>
+        </div>
+        <div class="lang-card-title">C++ codes</div>
+        <div class="lang-card-meta tabular">9 standalone C++17 programs</div>
+      </button>
+
+      <button type="button" class="lang-card" data-section="python">
+        <div class="lang-card-top">
+          <span class="lang-section-tag">Section 3</span>
+          <span class="lang-ext-badge">.py</span>
+        </div>
+        <div class="lang-card-title">Python codes</div>
+        <div class="lang-card-meta tabular">9 standalone Python 3 scripts</div>
+      </button>
+
+      <button type="button" class="lang-card" data-section="rust">
+        <div class="lang-card-top">
+          <span class="lang-section-tag">Section 4</span>
+          <span class="lang-ext-badge">.rs</span>
+        </div>
+        <div class="lang-card-title">RUST codes</div>
+        <div class="lang-card-meta tabular">9 standalone Rust programs</div>
+      </button>
+    </section>
+
+    <!-- User Prompt & Algorithm Picker -->
+    <section class="card prompt-panel" aria-live="polite">
+      <div class="prompt-header">
+        <div>
+          <h2 id="promptTitle">Section 1 (C codes): Which algorithm do you want to download?</h2>
+          <div id="promptSubtitle" class="prompt-subtitle">Select an individual source file or choose DOWNLOAD ALL</div>
+        </div>
+      </div>
+
+      <div class="algo-options-grid" id="algoOptionsGrid"></div>
+
+      <div class="hold-action-area">
+        <div class="selected-summary">
+          <span class="label">Selected download</span>
+          <span class="target" id="selectedTarget">AOstar.c (down_files/C codes/AOstar.c)</span>
+        </div>
+
+        <div class="hold-btn-wrap">
+          <button
+            type="button"
+            id="holdDownloadBtn"
+            class="hold-download-btn"
+            aria-label="Hold to download"
+          >
+            <span class="hold-fill" id="holdFill"></span>
+            <span class="hold-label tabular" id="holdLabel">Hold to download · 0%</span>
+            <span class="hold-label-dark tabular" id="holdLabelDark" aria-hidden="true">Hold to download · 0%</span>
+          </button>
+          <div class="hold-feedback" id="holdFeedback">Press and hold until 100% to download</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const ALGORITHMS = [
+        { base: "AOstar", label: "AO* Search" },
+        { base: "Astar", label: "A* Search" },
+        { base: "BFS", label: "Breadth-First Search" },
+        { base: "BiDir", label: "Bidirectional Search" },
+        { base: "DFS", label: "Depth-First Search" },
+        { base: "GreedyBFS", label: "Greedy Best-First" },
+        { base: "HillClimb", label: "Hill Climbing" },
+        { base: "IDDFS", label: "Iterative Deepening DFS" },
+        { base: "UCS", label: "Uniform Cost Search" }
+      ];
+
+      const SECTIONS = {
+        c: {
+          title: "Section 1 (C codes)",
+          dir: "down_files/C codes",
+          ext: "c",
+          zipName: "KP39_C_codes.zip"
+        },
+        cpp: {
+          title: "Section 2 (C++ codes)",
+          dir: "down_files/C++ codes",
+          ext: "cpp",
+          zipName: "KP39_Cpp_codes.zip"
+        },
+        python: {
+          title: "Section 3 (Python codes)",
+          dir: "down_files/python codes",
+          ext: "py",
+          zipName: "KP39_Python_codes.zip"
+        },
+        rust: {
+          title: "Section 4 (RUST codes)",
+          dir: "down_files/RUST codes",
+          ext: "rs",
+          zipName: "KP39_Rust_codes.zip"
+        }
+      };
+
+      const HOLD_DURATION_MS = 1200;
+
+      const sectionCards = document.querySelectorAll(".lang-card");
+      const promptTitle = document.getElementById("promptTitle");
+      const algoOptionsGrid = document.getElementById("algoOptionsGrid");
+      const selectedTargetEl = document.getElementById("selectedTarget");
+      const holdBtn = document.getElementById("holdDownloadBtn");
+      const holdFill = document.getElementById("holdFill");
+      const holdLabel = document.getElementById("holdLabel");
+      const holdLabelDark = document.getElementById("holdLabelDark");
+      const holdFeedback = document.getElementById("holdFeedback");
+
+      let currentSectionKey = "c";
+      let selectedChoice = "AOstar"; // base name or "ALL"
+      let holding = false;
+      let completed = false;
+      let holdStartTime = 0;
+      let rafId = null;
+
+      // Pure-JS CRC32 + Uncompressed ZIP builder for DOWNLOAD ALL
+      const crcTable = (() => {
+        const table = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) {
+            c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+          }
+          table[n] = c >>> 0;
+        }
+        return table;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) {
+          c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+        }
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZipBlob(entries) {
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        for (const entry of entries) {
+          const nameBytes = encoder.encode(entry.name);
+          const dataBytes = entry.data;
+          const crc = crc32(dataBytes);
+
+          const local = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(local.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint16(10, 0, true);
+          lv.setUint16(12, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lv.setUint16(28, 0, true);
+          local.set(nameBytes, 30);
+
+          localParts.push(local, dataBytes);
+
+          const central = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(central.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint16(12, 0, true);
+          cv.setUint16(14, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint16(30, 0, true);
+          cv.setUint16(32, 0, true);
+          cv.setUint16(34, 0, true);
+          cv.setUint16(36, 0, true);
+          cv.setUint32(38, 0, true);
+          cv.setUint32(42, offset, true);
+          central.set(nameBytes, 46);
+
+          centralParts.push(central);
+          offset += local.length + dataBytes.length;
+        }
+
+        const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(4, 0, true);
+        ev.setUint16(6, 0, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+        ev.setUint16(20, 0, true);
+
+        return new Blob([...localParts, ...centralParts, eocd], {
+          type: "application/zip"
+        });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function triggerDirectDownload(path, filename) {
+        const a = document.createElement("a");
+        a.href = encodeURI(path);
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      async function executeDownload() {
+        const sec = SECTIONS[currentSectionKey];
+
+        if (selectedChoice === "ALL") {
+          try {
+            const entries = await Promise.all(
+              ALGORITHMS.map(async (algo) => {
+                const fileName = `${algo.base}.${sec.ext}`;
+                const resp = await fetch(encodeURI(`${sec.dir}/${fileName}`));
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const buf = new Uint8Array(await resp.arrayBuffer());
+                return { name: fileName, data: buf };
+              })
+            );
+            const zipBlob = buildZipBlob(entries);
+            triggerBlobDownload(zipBlob, sec.zipName);
+            holdFeedback.textContent = `Downloaded ${sec.zipName} (${ALGORITHMS.length} files)`;
+            holdFeedback.className = "hold-feedback done";
+          } catch (_err) {
+            ALGORITHMS.forEach((algo, idx) => {
+              const fileName = `${algo.base}.${sec.ext}`;
+              setTimeout(() => {
+                triggerDirectDownload(`${sec.dir}/${fileName}`, fileName);
+              }, idx * 140);
+            });
+            holdFeedback.textContent = `Started ${ALGORITHMS.length} file downloads`;
+            holdFeedback.className = "hold-feedback done";
+          }
+          return;
+        }
+
+        const fileName = `${selectedChoice}.${sec.ext}`;
+        const filePath = `${sec.dir}/${fileName}`;
+        try {
+          const resp = await fetch(encodeURI(filePath));
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const blob = await resp.blob();
+          triggerBlobDownload(blob, fileName);
+        } catch (_err) {
+          triggerDirectDownload(filePath, fileName);
+        }
+        holdFeedback.textContent = `Downloaded ${fileName}`;
+        holdFeedback.className = "hold-feedback done";
+      }
+
+      function setHoldDisplay(progress, text) {
+        holdBtn.style.setProperty("--hold-p", String(progress));
+        holdFill.style.transform = `scaleX(${progress})`;
+        holdLabel.textContent = text;
+        holdLabelDark.textContent = text;
+      }
+
+      function resetHoldUI(feedbackText = "Press and hold until 100% to download", feedbackClass = "hold-feedback") {
+        cancelAnimationFrame(rafId);
+        holding = false;
+        completed = false;
+        holdBtn.classList.remove("complete");
+        setHoldDisplay(0, "Hold to download · 0%");
+        holdFeedback.textContent = feedbackText;
+        holdFeedback.className = feedbackClass;
+      }
+
+      function renderOptions() {
+        const sec = SECTIONS[currentSectionKey];
+        promptTitle.textContent = `${sec.title}: Which algorithm do you want to download?`;
+        algoOptionsGrid.innerHTML = "";
+
+        ALGORITHMS.forEach((algo) => {
+          const fileName = `${algo.base}.${sec.ext}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `algo-option-btn${selectedChoice === algo.base ? " selected" : ""}`;
+          btn.innerHTML = `<span class="file-name">${fileName}</span><span class="algo-label">${algo.label}</span>`;
+          btn.addEventListener("click", () => {
+            selectedChoice = algo.base;
+            renderOptions();
+            resetHoldUI();
+          });
+          algoOptionsGrid.appendChild(btn);
+        });
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = `algo-option-btn download-all-opt${selectedChoice === "ALL" ? " selected" : ""}`;
+        allBtn.innerHTML = `<span class="file-name">DOWNLOAD ALL</span><span class="algo-label">All 9 .${sec.ext} files</span>`;
+        allBtn.addEventListener("click", () => {
+          selectedChoice = "ALL";
+          renderOptions();
+          resetHoldUI();
+        });
+        algoOptionsGrid.appendChild(allBtn);
+
+        if (selectedChoice === "ALL") {
+          selectedTargetEl.textContent = `DOWNLOAD ALL · ${sec.zipName} (9 files)`;
+        } else {
+          const fileName = `${selectedChoice}.${sec.ext}`;
+          selectedTargetEl.textContent = `${fileName} (${sec.dir}/${fileName})`;
+        }
+      }
+
+      function stepHold(now) {
+        if (!holding || completed) return;
+        const elapsed = now - holdStartTime;
+        const progress = Math.min(1, elapsed / HOLD_DURATION_MS);
+        const pct = Math.floor(progress * 100);
+        setHoldDisplay(progress, `Hold to download · ${pct}%`);
+
+        if (pct >= 100) {
+          completed = true;
+          holding = false;
+          holdBtn.classList.add("complete");
+          setHoldDisplay(1, "Download ready · 100%");
+          executeDownload();
+          return;
+        }
+        rafId = requestAnimationFrame(stepHold);
+      }
+
+      function beginHold(evt) {
+        if (evt.type === "pointerdown" && evt.button !== 0) return;
+        if (holding) return;
+        if (completed) {
+          resetHoldUI();
+        }
+        holding = true;
+        holdStartTime = performance.now();
+        holdFeedback.textContent = "Keep holding";
+        holdFeedback.className = "hold-feedback";
+        rafId = requestAnimationFrame(stepHold);
+      }
+
+      function cancelHold() {
+        if (!holding || completed) return;
+        resetHoldUI(
+          "Released before 100% — hold down until complete",
+          "hold-feedback cancelled"
+        );
+      }
+
+      sectionCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          sectionCards.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          currentSectionKey = card.dataset.section;
+          renderOptions();
+          resetHoldUI();
+        });
+      });
+
+      holdBtn.addEventListener("pointerdown", beginHold);
+      window.addEventListener("pointerup", cancelHold);
+      holdBtn.addEventListener("pointercancel", cancelHold);
+      holdBtn.addEventListener("pointerleave", cancelHold);
+
+      holdBtn.addEventListener("keydown", (evt) => {
+        if ((evt.key === " " || evt.key === "Enter") && !evt.repeat) {
+          evt.preventDefault();
+          beginHold(evt);
+        }
+      });
+      holdBtn.addEventListener("keyup", (evt) => {
+        if (evt.key === " " || evt.key === "Enter") {
+          evt.preventDefault();
+          cancelHold();
+        }
+      });
+
+      renderOptions();
+    })();
+  </script>
+</body>
+</html>

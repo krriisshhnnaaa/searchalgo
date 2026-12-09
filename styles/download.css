@@ -1,0 +1,322 @@
+.download-hero {
+  margin-bottom: 24px;
+}
+
+.download-hero h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.download-hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* 4 Language Sections Grid */
+.sections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lang-card {
+  height: auto;
+  text-align: left;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.lang-card:hover {
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+}
+
+.lang-card.selected {
+  background-color: var(--surface-raised);
+  border-color: var(--yellow);
+}
+
+.lang-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.lang-section-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.lang-card.selected .lang-section-tag {
+  color: var(--yellow);
+}
+
+.lang-ext-badge {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.lang-card-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.lang-card-meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Prompt & Selection Panel */
+.prompt-panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prompt-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.prompt-header h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.prompt-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.algo-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.algo-option-btn {
+  height: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--bg-deep);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+
+.algo-option-btn:hover:not(:disabled) {
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+}
+
+.algo-option-btn .file-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.algo-option-btn .algo-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.algo-option-btn.selected {
+  background-color: var(--surface-raised);
+  border-color: var(--yellow);
+}
+
+.algo-option-btn.selected .file-name {
+  color: var(--yellow);
+}
+
+.algo-option-btn.download-all-opt {
+  border-style: dashed;
+}
+
+/* Hold-to-Download Rectangle Action Bar */
+.hold-action-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.selected-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selected-summary .label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.selected-summary .target {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hold-btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* Rectangular Hold-to-Download Button: yellow fills the black rectangle */
+.hold-download-btn {
+  --hold-p: 0;
+  position: relative;
+  overflow: hidden;
+  width: 304px;
+  max-width: 100%;
+  height: 48px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-deep);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.hold-download-btn:hover:not(:disabled) {
+  background-color: var(--surface-raised);
+  border-color: var(--yellow);
+}
+
+.hold-download-btn:active:not(:disabled) {
+  transform: none;
+}
+
+.hold-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+  transition: background-color 150ms var(--ease);
+}
+
+.hold-download-btn.complete .hold-fill {
+  background-color: var(--yellow);
+}
+
+.hold-label {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hold-label-dark {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  clip-path: inset(0 calc((1 - var(--hold-p)) * 100%) 0 0);
+}
+
+.hold-feedback {
+  font-size: 12px;
+  color: var(--text-muted);
+  min-height: 16px;
+}
+
+.hold-feedback.done {
+  color: var(--yellow);
+}
+
+.hold-feedback.cancelled {
+  color: var(--red);
+}
+
+@media (max-width: 900px) {
+  .sections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sections-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hold-action-area {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hold-btn-wrap {
+    align-items: stretch;
+  }
+
+  .hold-download-btn {
+    width: 100%;
+  }
+}
